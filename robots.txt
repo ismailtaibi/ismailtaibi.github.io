@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ismailtaibi.github.io/sitemap.xml
