@@ -131,7 +131,7 @@ dialog::backdrop{background:#030405ed}
 #light img{max-height:calc(90dvh - 90px);max-width:86vw;margin:0 auto;object-fit:contain}
 #intro{position:fixed;z-index:22;top:calc(var(--head) + 16px);right:var(--pad);width:clamp(176px,17vw,295px);display:grid;place-items:center;padding:4px 12px 7px;background:#101216f5;border:1px solid #414752;border-radius:10px;animation:fade 1.5s both;pointer-events:none}
 #intro>div{position:relative;width:100%;aspect-ratio:360/244}
-#intro svg{position:absolute;inset:18% 8%;width:84%;height:64%;stroke:var(--silver);fill:none;stroke-width:1.15;stroke-dasharray:460;animation:trace .55s both}
+#intro svg{position:absolute;inset:18% 8%;width:84%;height:64%;stroke:var(--silver);stroke-dasharray:460;animation:trace .55s both}
 .spinner{position:absolute;inset:0;overflow:hidden;animation:show .17s .31s both}
 .spinner img{max-width:none;width:1000%;height:800%;animation:tourne-it 1.02s .34s steps(1,end) both}
 #intro button{font:.78rem var(--mono);color:var(--silver);min-height:28px;pointer-events:auto}
@@ -321,7 +321,7 @@ summary:after{content:"+";font:400 1.45rem var(--mono);position:absolute;right:8
  #theater .scenes button{font-size:.77rem}
  .end{font-size:.7rem;padding-right:30px}
  #top{width:34px;height:34px;right:7px}
- #intro{top:calc(var(--head) + 5px);right:8px;width:178px}
+ #intro{top:calc(var(--head) + 5px);right:8px;width:145px}
  #big{padding:10px 3vw}
 }
 @media(max-width:540px){
