@@ -368,7 +368,6 @@ dialog::backdrop{background:#030405ed}
 #intro button:hover svg{transform:translateX(3px)}
 .it-dial{position:relative;display:grid;place-items:center;width:min(80vw,59svh,560px);aspect-ratio:1;animation:it-enter .65s cubic-bezier(.16,1,.31,1) both}
 #intro .it-scale{position:absolute;inset:0;stroke:none;fill:none;width:100%;height:100%;overflow:visible}
-.it-ticks{transform-origin:center;transform-box:view-box;animation:it-index 1.87s cubic-bezier(.45,.05,.19,1) both}
 .it-hand{filter:drop-shadow(0 0 4px #ffffff90)}
 .it-scope{position:relative;display:grid;place-items:center;width:68%;aspect-ratio:360/244;overflow:hidden;isolation:isolate}
 #intro .it-etch{position:absolute;stroke:none;width:81%;height:auto;animation:it-etch 1.39s cubic-bezier(.53,0,.47,1) .32s both;filter:drop-shadow(2px 2px 0 #535356) drop-shadow(3px 2px 0 #27272a)}
@@ -384,7 +383,6 @@ dialog::backdrop{background:#030405ed}
 #intro.it-finish .it-plate,#intro.it-finish button{animation:it-cut .21s ease-in .065s both}
 #intro.it-finish .it-back:before,#intro.it-finish .it-back:after{animation:it-open .38s cubic-bezier(.74,0,.22,1) .185s both}
 #intro.it-finish .it-back:after{--opening-x:calc(51vw + 22vh)}
-@keyframes it-index{from{transform:rotate(-30deg)}to{transform:rotate(0deg)}}
 @keyframes it-etch{from{transform:perspective(600px) rotateX(-8deg) rotateY(-9deg)}to{transform:perspective(600px) rotateX(-8deg) rotateY(351deg)}}
 @keyframes it-enter{from{opacity:.4;transform:scale(.91)}to{opacity:1;transform:none}}
 @keyframes it-cut{to{opacity:0}}
@@ -654,7 +652,11 @@ summary:after{content:"+";font:400 1.45rem var(--mono);position:absolute;right:8
     <circle r="182" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/>
     <circle r="172" stroke="#fff" stroke-opacity=".19" stroke-dasharray="1 5" stroke-width=".9"/>
     <path d="M-250 0h90M160 0h90M0 -250v90M0 160v90" stroke="#fff" stroke-opacity=".25" stroke-width=".9"/>
-    <g class="it-ticks" stroke-linecap="butt" stroke="#d4d5d7"></g>
+    <g stroke="#d4d5d7" stroke-linecap="butt">
+     <circle r="202.5" pathLength="120" stroke-width="5" stroke-opacity=".42" stroke-dasharray=".095 .905" stroke-dashoffset=".0475"/>
+     <circle r="200" pathLength="24" stroke-width="10" stroke-opacity=".57" stroke-dasharray=".022 .978" stroke-dashoffset=".011"/>
+     <circle r="197" pathLength="12" stroke-width="16" stroke-opacity=".87" stroke-dasharray=".017 .983" stroke-dashoffset=".0085"/>
+    </g>
     <g stroke="#fbfbfc" stroke-width="1.5"><path d="M-222 -6v12m-6 -6h12M222 -6v12m-6 -6h12M-6 -222h12M-6 222h12"/></g>
     <circle r="215" class="it-arc" stroke="#e5e5e5" stroke-width="1.65" pathLength="100" transform="rotate(-90)" stroke-dasharray="100" stroke-dashoffset="100"/>
     <g class="it-hand"><path d="M-5 -229h10l-5 9Z" fill="#fff" stroke="none"/><circle r="3.3" cy="-215" fill="white" stroke="none"/></g>
@@ -682,7 +684,7 @@ summary:after{content:"+";font:400 1.45rem var(--mono);position:absolute;right:8
    if(from.origin===location.origin&&/^\/(?:index\.html|en\.html)?$/.test(from.pathname))return
   }catch{}
  }
- const get=selector=>intro.querySelector(selector),scope=get('.it-scope'),ticks=get('.it-ticks')
+ const get=selector=>intro.querySelector(selector),scope=get('.it-scope')
  const count=get('strong'),bar=get('.it-count i'),arc=get('.it-arc'),hand=get('.it-hand')
  const duration=1870
  let finished=false,clock,timeout,started=performance.now(),last=-1
@@ -733,14 +735,6 @@ summary:after{content:"+";font:400 1.45rem var(--mono);position:absolute;right:8
  }
  const assetPath=(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))?'assets/design/intro.webp':'assets/design/it-rotation.webp'
  img.src=window.assetMap?.[assetPath]||assetPath
- for(let i=0;i<120;i++){
-  const mark=document.createElementNS('http://www.w3.org/2000/svg','path')
-  mark.setAttribute('d','M0 -205v'+(i%10===0?16:i%5===0?10:5))
-  mark.setAttribute('transform','rotate('+i*3+')')
-  mark.setAttribute('stroke-width',i%10===0?1.65:1)
-  mark.setAttribute('stroke-opacity',i%10===0 ? .95 : i%5===0 ? .6 : .38)
-  ticks.append(mark)
- }
  get('button').onclick=dismiss
  for(const event of ['scroll','pagehide','hashchange','wheel','touchmove'])window.addEventListener(event,dismiss,{passive:true})
  window.addEventListener('keydown',key,true)
