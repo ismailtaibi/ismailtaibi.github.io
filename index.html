@@ -349,15 +349,63 @@ dialog::backdrop{background:#030405ed}
 #big #labfoot{max-width:880px;margin:auto}
 #big .labhead,#light .labhead{position:sticky;top:0;z-index:4;background:#101217ed;padding:7px}
 #light img{max-height:calc(90dvh - 90px);max-width:86vw;margin:0 auto;object-fit:contain}
-#intro{position:fixed;z-index:22;top:calc(var(--head) + 16px);right:var(--pad);width:clamp(176px,17vw,295px);display:grid;place-items:center;padding:4px 12px 7px;background:#101216f5;border:1px solid #414752;border-radius:10px;animation:fade 1.5s both;pointer-events:none}
-#intro>div{position:relative;width:100%;aspect-ratio:360/244}
-#intro svg{position:absolute;inset:18% 8%;width:84%;height:64%;stroke:var(--silver);stroke-dasharray:460;animation:trace .55s both}
-.spinner{position:absolute;inset:0;overflow:hidden;animation:show .17s .31s both}
-.spinner img{max-width:none;width:1000%;height:800%;animation:tourne-it 1.02s .34s steps(1,end) both}
-#intro button{font:.78rem var(--mono);color:var(--silver);min-height:28px;pointer-events:auto}
-@keyframes trace{0%{stroke-dashoffset:460}74%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
-@keyframes show{from{opacity:0}to{opacity:1}}
-@keyframes fade{0%,100%{opacity:0}10%,85%{opacity:1}}
+/* Full-screen introduction. The two sliding edges follow the slope of the IT monogram. */
+#intro{position:fixed;inset:0;z-index:60;isolation:isolate;overflow:hidden;--ix:clamp(24px,4.35vw,96px);--iy:clamp(23px,5.8svh,76px);color:#f5f5f6;--type:clamp(10px,.88vw,14px);font:400 var(--type)/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;animation:it-retire 0s 2.7s forwards}
+#intro .it-back,#intro .it-back:before,#intro .it-back:after,.it-plate,.it-plate:before,.it-plate:after{position:absolute;inset:0;content:"";pointer-events:none}
+.it-back:before,.it-back:after{background:#080809}
+.it-back:before{clip-path:polygon(0 0,calc(50% + 21vh + 1px) 0,calc(50% - 21vh + 1px) 100%,0 100%)}
+.it-back:after{clip-path:polygon(calc(50% + 21vh - 1px) 0,100% 0,100% 100%,calc(50% - 21vh - 1px) 100%)}
+.it-plate{background:radial-gradient(ellipse closest-side at 50% 49%,#1b1b1e88,transparent 100%);display:grid;place-items:center;isolation:isolate}
+.it-plate:before{z-index:-1;background:radial-gradient(circle,#fff3 .67px,transparent .91px) center / 24px 24px;mask-image:radial-gradient(ellipse,transparent 15%,#0008 52%,transparent 77%)}
+.it-plate:after{z-index:-1;background:linear-gradient(90deg,transparent 5%,#ffffff28 30%,transparent 39%,transparent 61%,#ffffff28 70%,transparent 95%) center / 100% 1px no-repeat}
+.it-stamp,.it-label,#intro button,.it-count{position:absolute}
+.it-stamp{left:var(--ix);top:max(var(--iy),env(safe-area-inset-top));display:flex;align-items:center;gap:1em;height:26px}
+.it-stamp span{color:#757578}
+.it-stamp i{display:block;width:2.07em;height:1.33em;transform:skew(-23deg);margin:0 .45em 0 .25em;background:linear-gradient(90deg,#fff 23%,transparent 23% 38%,#bbb 38% 61%,transparent 61% 77%,#68686a 77%)}
+#intro button{right:var(--ix);top:max(var(--iy),env(safe-area-inset-top));font:inherit;letter-spacing:.13em;text-transform:inherit;min-height:44px;margin-top:-9px;gap:.95em;color:#c2c2c6}
+#intro button svg{width:19px;height:19px;stroke:currentColor;transition:transform .18s}
+#intro button:hover,#intro button:focus-visible{color:white}
+#intro button:hover svg{transform:translateX(3px)}
+.it-dial{position:relative;display:grid;place-items:center;width:min(80vw,59svh,560px);aspect-ratio:1;animation:it-enter .65s cubic-bezier(.16,1,.31,1) both}
+#intro .it-scale{position:absolute;inset:0;stroke:none;fill:none;width:100%;height:100%;overflow:visible}
+.it-ticks{transform-origin:center;transform-box:view-box;animation:it-index 1.87s cubic-bezier(.45,.05,.19,1) both}
+.it-hand{filter:drop-shadow(0 0 4px #ffffff90)}
+.it-scope{position:relative;display:grid;place-items:center;width:68%;aspect-ratio:360/244;overflow:hidden;isolation:isolate}
+#intro .it-etch{position:absolute;stroke:none;width:81%;height:auto;animation:it-etch 1.39s cubic-bezier(.53,0,.47,1) .32s both;filter:drop-shadow(2px 2px 0 #535356) drop-shadow(3px 2px 0 #27272a)}
+.it-scope.it-ready .it-etch{visibility:hidden}
+.it-scope img{position:absolute;top:0;left:0;width:1000%;height:800%;max-width:none;will-change:transform;animation:tourne-it 1.47s steps(1,end) both}
+.it-label,.it-count{bottom:max(var(--iy),env(safe-area-inset-bottom));color:#c7c7cb}
+.it-label{left:var(--ix);display:flex;align-items:center;gap:1em;line-height:1;letter-spacing:.22em}
+.it-label:before{content:"";width:clamp(24px,3vw,54px);height:1px;background:#9b9b9e}
+.it-count{right:var(--ix);width:clamp(256px,23vw,418px);display:grid;grid-template-columns:1fr auto;align-items:end;row-gap:15px}
+.it-count strong{font:700 clamp(66px,6.6vw,122px)/.83 Space,Arial,sans-serif;letter-spacing:-.027em;color:white;justify-self:end;font-variant-numeric:tabular-nums}
+.it-count div{grid-column:1/-1;height:2px;background:#ffffff30}
+.it-count i{display:block;background:linear-gradient(90deg,#9e9ea1,#fff);height:100%;transform:scaleX(0);transform-origin:left}
+#intro.it-finish .it-plate,#intro.it-finish button{animation:it-cut .21s ease-in .065s both}
+#intro.it-finish .it-back:before,#intro.it-finish .it-back:after{animation:it-open .38s cubic-bezier(.74,0,.22,1) .185s both}
+#intro.it-finish .it-back:after{--opening-x:calc(51vw + 22vh)}
+@keyframes it-index{from{transform:rotate(-30deg)}to{transform:rotate(0deg)}}
+@keyframes it-etch{from{transform:perspective(600px) rotateX(-8deg) rotateY(-9deg)}to{transform:perspective(600px) rotateX(-8deg) rotateY(351deg)}}
+@keyframes it-enter{from{opacity:.4;transform:scale(.91)}to{opacity:1;transform:none}}
+@keyframes it-cut{to{opacity:0}}
+@keyframes it-open{to{transform:translateX(var(--opening-x,calc(-51vw - 22vh)))}}
+@keyframes it-retire{to{visibility:hidden}}
+@media(max-width:680px){
+ #intro{--ix:clamp(18px,6vw,36px);--iy:clamp(24px,4.8svh,44px)}
+ .it-dial{width:min(96vw,55svh);margin-bottom:7svh}
+ .it-label{display:none}
+ .it-count{width:auto;left:var(--ix);row-gap:14px}
+ .it-count strong{font-size:clamp(54px,16vw,74px)}
+ .it-stamp{gap:.8em}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #intro{--ix:4vw;--iy:5.5svh;--type:9px}
+ .it-dial{margin:0;width:min(69svh,52vw)}
+ .it-label{display:none}
+ .it-count{width:27vw;min-width:140px;left:auto;row-gap:10px}
+ .it-count strong{font-size:clamp(30px,7.1vw,49px)}
+}
+@media print,(prefers-reduced-motion:reduce){#intro{display:none!important}}
 @media(min-width:1101px) and (max-width:1480px){.lead .calls{gap:9px}.lead .btn{font-size:.83rem;padding:12px;gap:8px}.lead .inline{font-size:.84rem;margin:0 3px}}
 .chapter{padding-block:clamp(64px,7vw,135px);border-bottom:1px solid var(--line)}
 .heading{margin-bottom:clamp(28px,3.2vw,60px);justify-content:start;gap:22px}
@@ -541,7 +589,6 @@ summary:after{content:"+";font:400 1.45rem var(--mono);position:absolute;right:8
  #theater .scenes button{font-size:.77rem}
  .end{font-size:.7rem;padding-right:30px}
  #top{width:34px;height:34px;right:7px}
- #intro{top:calc(var(--head) + 5px);right:8px;width:145px}
  #big{padding:10px 3vw}
 }
 @media(max-width:540px){
@@ -597,6 +644,115 @@ summary:after{content:"+";font:400 1.45rem var(--mono);position:absolute;right:8
 </style>
 </head>
 <body>
+<div id="intro" hidden role="region" aria-label="Introduction du portfolio">
+ <div class="it-back" aria-hidden="true"></div>
+ <div class="it-plate" aria-hidden="true">
+  <div class="it-stamp"><i></i>Portfolio <span>/</span> V.03</div>
+  <div class="it-dial">
+   <svg viewBox="-250 -250 500 500" class="it-scale">
+    <circle r="215" stroke="#fff" stroke-opacity=".14" stroke-width=".85"/>
+    <circle r="182" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/>
+    <circle r="172" stroke="#fff" stroke-opacity=".19" stroke-dasharray="1 5" stroke-width=".9"/>
+    <path d="M-250 0h90M160 0h90M0 -250v90M0 160v90" stroke="#fff" stroke-opacity=".25" stroke-width=".9"/>
+    <g class="it-ticks" stroke-linecap="butt" stroke="#d4d5d7"></g>
+    <g stroke="#fbfbfc" stroke-width="1.5"><path d="M-222 -6v12m-6 -6h12M222 -6v12m-6 -6h12M-6 -222h12M-6 222h12"/></g>
+    <circle r="215" class="it-arc" stroke="#e5e5e5" stroke-width="1.65" pathLength="100" transform="rotate(-90)" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <g class="it-hand"><path d="M-5 -229h10l-5 9Z" fill="#fff" stroke="none"/><circle r="3.3" cy="-215" fill="white" stroke="none"/></g>
+   </svg>
+   <div class="it-scope">
+    <svg class="it-etch" viewBox="0 0 220 100">
+     <defs><linearGradient id="it-chrome" x1="0" y1="0" x2=".28" y2="1"><stop stop-color="#8f8e92"/><stop offset=".21" stop-color="#fefefe"/><stop offset=".64" stop-color="#e3e3e8"/><stop offset=".68" stop-color="#88898c"/><stop offset="1" stop-color="#d0d0d6"/></linearGradient></defs>
+     <path d="M54 0H102L79 25 42 100H0ZM109 0H220L205 27H165L129 100H92L126 27H84ZM84 27H126L70 55Z" fill="url(#it-chrome)" stroke="#fff" stroke-width="1.3"/>
+    </svg>
+   </div>
+  </div>
+  <div class="it-label">Génie mécanique</div>
+  <div class="it-count"><span>Chargement</span><strong>00</strong><div><i></i></div></div>
+ </div>
+ <button type="button" aria-label="Passer l’introduction">Passer <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h17m-6-6 6 6-6 6M22 5v14"/></svg></button>
+</div>
+<script>
+;(()=>{
+ const intro=document.getElementById('intro'),pref=matchMedia('(prefers-reduced-motion: reduce)')
+ const nav=performance.getEntriesByType('navigation')[0]
+ if(location.hash||document.documentElement.classList.contains('quiet')||pref.matches||nav?.type==='back_forward'||window.matchMedia('print').matches)return
+ // A language switch continues the current visit.
+ if(nav?.type!=='reload'&&document.referrer){
+  try{const from=new URL(document.referrer)
+   if(from.origin===location.origin&&/^\/(?:index\.html|en\.html)?$/.test(from.pathname))return
+  }catch{}
+ }
+ const get=selector=>intro.querySelector(selector),scope=get('.it-scope'),ticks=get('.it-ticks')
+ const count=get('strong'),bar=get('.it-count i'),arc=get('.it-arc'),hand=get('.it-hand')
+ const duration=1870
+ let finished=false,clock,timeout,started=performance.now(),last=-1
+ function dismiss(){
+  if(finished)return
+  finished=true
+  intro.hidden=true
+  clearInterval(clock)
+  clearTimeout(timeout)
+  for(const event of ['scroll','pagehide','hashchange','wheel','touchmove'])window.removeEventListener(event,dismiss)
+  window.removeEventListener('keydown',key,true)
+  document.removeEventListener('visibilitychange',dismiss)
+  pref.removeEventListener?.('change',dismiss)
+ }
+ function key(e){
+  if(e.key==='Escape'||e.key==='Tab'||e.key==='Enter'||e.key===' '){
+   if(e.key!=='Tab')e.preventDefault()
+   dismiss()
+  }
+ }
+ function move(){
+  const now=performance.now()
+  if(finished)return
+  if(intro.hidden){dismiss();return}
+  const t=Math.max(0,Math.min(1,(now-started)/duration))
+  const progress=t===1?1:t*(.48+1.56*t-1.04*t*t)
+  const n=t===1?100:Math.floor(100*progress)
+  if(n!==last){count.textContent=String(n).padStart(2,'0');last=n}
+  arc.setAttribute('stroke-dashoffset',100*(1-progress))
+  hand.setAttribute('transform','rotate('+(360*progress)+')')
+  bar.style.transform='scaleX('+progress+')'
+  if(t===1){
+   clearInterval(clock)
+   intro.classList.add('it-finish')
+   clearTimeout(timeout)
+   timeout=setTimeout(dismiss,580)
+  }
+ }
+ const img=new Image()
+ img.alt='';img.fetchPriority='high'
+ img.onload=()=>{
+  const delay=performance.now()-started
+  if(!finished&&delay<565){
+   img.style.animationDuration=Math.min(1470,duration-delay-45)+'ms'
+   img.style.animationDelay=Math.max(0,210-delay)+'ms'
+   scope.append(img);scope.classList.add('it-ready')
+  }
+ }
+ const assetPath=(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))?'assets/design/intro.webp':'assets/design/it-rotation.webp'
+ img.src=window.assetMap?.[assetPath]||assetPath
+ for(let i=0;i<120;i++){
+  const mark=document.createElementNS('http://www.w3.org/2000/svg','path')
+  mark.setAttribute('d','M0 -205v'+(i%10===0?16:i%5===0?10:5))
+  mark.setAttribute('transform','rotate('+i*3+')')
+  mark.setAttribute('stroke-width',i%10===0?1.65:1)
+  mark.setAttribute('stroke-opacity',i%10===0 ? .95 : i%5===0 ? .6 : .38)
+  ticks.append(mark)
+ }
+ get('button').onclick=dismiss
+ for(const event of ['scroll','pagehide','hashchange','wheel','touchmove'])window.addEventListener(event,dismiss,{passive:true})
+ window.addEventListener('keydown',key,true)
+ pref.addEventListener?.('change',dismiss)
+ document.addEventListener('visibilitychange',dismiss)
+ // Keep the numerical readout in sync with elapsed time when drawing is throttled.
+ clock=setInterval(move,30)
+ timeout=setTimeout(dismiss,2650)
+ intro.hidden=false
+})()
+</script>
+
 <noscript><style>#labfoot,.zoom,.tools,.filters,#motion,#copy,#openlab,#top,#thefilm,.motionstudy,#menu,.unit-zoom,.fleet-tools,.unit-stage canvas{display:none}.unit-stage{background:url(assets/cinema/f10.webp) center/contain no-repeat}.unit:nth-child(2) .unit-stage{background-image:url(assets/cinema/coupe.webp)}.unit:nth-child(3) .unit-stage{background-image:url(assets/cinema/tgv.webp)}#links{display:flex;overflow:auto;flex-wrap:nowrap}#links a{white-space:nowrap}</style></noscript>
 <a class="skip" href="#accueil">Aller au contenu</a>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -861,7 +1017,6 @@ summary:after{content:"+";font:400 1.45rem var(--mono);position:absolute;right:8
 <a class="inline" href="https://github.com/ismailtaibi" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
 <div class="end"><span>ISMAIL TAIBI &nbsp; / &nbsp; V.03</span><a href="#accueil">Haut de page ↑</a></div></div></footer>
 <dialog id="light" aria-labelledby="cap"><div class="labhead"><span id="cap"></span><button class="ico" aria-label="Fermer"><svg aria-hidden="true"><use href="#cross"/></svg></button></div><img alt=""></dialog>
-<div id="intro" hidden><div><svg aria-hidden="true" viewBox="0 0 220 100"><path d="M54 0H102L79 25 42 100H0ZM109 0H220L205 27H165L129 100H92L126 27H84ZM84 27H126L70 55Z"/></svg><div class="spinner"></div></div><button>Passer →</button></div>
 <a id="top" class="ico" href="#accueil" aria-label="Retour en haut">↑</a>
 <script id="components" type="application/json">[
  [
@@ -919,6 +1074,6 @@ summary:after{content:"+";font:400 1.45rem var(--mono);position:absolute;right:8
    "Deux volumes STEP de 27 × 66 × 60 mm, entraxe 90 mm. L’alignement conditionne le guidage de la broche."
   ]
  ]
-]</script><script src="js/core.js"></script><script src="js/lab.js"></script>
+]</script><script src="js/core.js?v=it31"></script><script src="js/lab.js"></script>
 </body>
 </html>

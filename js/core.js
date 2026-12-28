@@ -22,17 +22,6 @@ function motion(state){
 motion(!quiet())
 $('#motion').onclick=()=>{save('itMotion',quiet()?'on':'off');motion(quiet())}
 matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',e=>motion(!e.matches))
-if(!location.hash&&!quiet()){
- const intro=$('#intro'),frame=new Image()
- frame.onload=()=>{if(quiet()||performance.now()>1600)return
-  intro.hidden=false;$('.spinner').append(frame)
-  function skip(){intro.hidden=true}
-  $('#intro button').onclick=skip
-  window.addEventListener('scroll',skip,{once:true,passive:true})
-  setTimeout(skip,1500)
- }
- frame.fetchPriority='low';frame.src=asset('assets/design/intro.webp')
-}
 $('#lang').onclick=e=>{
  e.preventDefault()
  const next=fr?'en':'fr';save('itLang',next)
