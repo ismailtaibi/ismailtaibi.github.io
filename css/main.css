@@ -148,7 +148,6 @@ dialog::backdrop{background:#030405ed}
 #intro button:hover svg{transform:translateX(3px)}
 .it-dial{position:relative;display:grid;place-items:center;width:min(80vw,59svh,560px);aspect-ratio:1;animation:it-enter .65s cubic-bezier(.16,1,.31,1) both}
 #intro .it-scale{position:absolute;inset:0;stroke:none;fill:none;width:100%;height:100%;overflow:visible}
-.it-ticks{transform-origin:center;transform-box:view-box;animation:it-index 1.87s cubic-bezier(.45,.05,.19,1) both}
 .it-hand{filter:drop-shadow(0 0 4px #ffffff90)}
 .it-scope{position:relative;display:grid;place-items:center;width:68%;aspect-ratio:360/244;overflow:hidden;isolation:isolate}
 #intro .it-etch{position:absolute;stroke:none;width:81%;height:auto;animation:it-etch 1.39s cubic-bezier(.53,0,.47,1) .32s both;filter:drop-shadow(2px 2px 0 #535356) drop-shadow(3px 2px 0 #27272a)}
@@ -164,7 +163,6 @@ dialog::backdrop{background:#030405ed}
 #intro.it-finish .it-plate,#intro.it-finish button{animation:it-cut .21s ease-in .065s both}
 #intro.it-finish .it-back:before,#intro.it-finish .it-back:after{animation:it-open .38s cubic-bezier(.74,0,.22,1) .185s both}
 #intro.it-finish .it-back:after{--opening-x:calc(51vw + 22vh)}
-@keyframes it-index{from{transform:rotate(-30deg)}to{transform:rotate(0deg)}}
 @keyframes it-etch{from{transform:perspective(600px) rotateX(-8deg) rotateY(-9deg)}to{transform:perspective(600px) rotateX(-8deg) rotateY(351deg)}}
 @keyframes it-enter{from{opacity:.4;transform:scale(.91)}to{opacity:1;transform:none}}
 @keyframes it-cut{to{opacity:0}}
